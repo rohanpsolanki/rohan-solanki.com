@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: black;
+            color: white;
+            line-height: 1.6;
+            padding: 100px 40px;
+            font-size: 18px;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: -0.5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .content {
+            max-width: 800px;
+            text-align: left;
+            width: 100%;
+        }
+        .header {
+            margin-bottom: 40px;
+            font-size: 18px;
+            letter-spacing: -1px;
+        }
+        .gallery-container {
+            position: relative;
+            margin-bottom: 20px;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+        .gallery-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        .nav-button {
+            background: none;
+            border: none;
+            color: white;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 10px 20px;
+            transition: opacity 0.3s;
+        }
+        .nav-button:hover {
+            opacity: 0.7;
+        }
+        .nav-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        .photo-counter {
+            font-size: 18px;
+            color: white;
+        }
+        .back-link {
+            display: block;
+            margin-top: 40px;
+            font-size: 18px;
+            text-decoration: none;
+            color: white;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 60px 20px;
+            }
+            .nav-button {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <div class="header">
+            2026
+        </div>
+
+        <div class="gallery-container">
+            <img id="galleryImage" src="IMG_0056.JPG" alt="2026" class="gallery-image">
+        </div>
+
+        <div class="gallery-nav">
+            <button id="prevBtn" class="nav-button">previous</button>
+            <div class="photo-counter">
+                <span id="currentPhoto">1</span> / <span id="totalPhotos">50</span>
+            </div>
+            <button id="nextBtn" class="nav-button">next</button>
+        </div>
+
+        <a href="../../photography.html" class="back-link">back</a>
+    </div>
+
+    <script>
+        const images = [
+            // february
+            'IMG_0056.JPG',
+            'IMG_0099.JPG',
+            // march
+            '3CCC613E-9CC2-4323-8D3B-542773BFFA07.JPG',
+            // april
+            'IMG_2010.jpeg',
+            'IMG_5215.jpeg',
+            'IMG_5242.jpeg',
+            'IMG_5334.jpeg',
+            // may
+            'IMG_5454.jpeg',
+            'IMG_5503.jpeg',
+            'IMG_5632.jpeg',
+            'IMG_6397.JPG',
+            // june
+            'IMG_3948.jpeg',
+            'IMG_6237.jpeg',
+            'IMG_6395.jpeg',
+            'IMG_6435.jpeg',
+            'IMG_6438.JPG',
+            'IMG_6482.jpeg',
+            'IMG_6519.jpeg',
+            'IMG_6672.jpeg',
+            'IMG_6689.jpeg',
+            // july
+            'IMG_8316.jpeg',
+            'IMG_8390.jpeg',
+            'IMG_8476.jpeg',
+            'IMG_8540.jpeg',
+            // august
+            'IMG_5652.jpeg',
+            'IMG_8686.jpeg',
+            'IMG_8734.jpeg',
+            'IMG_8870.jpeg',
+            // september
+            'IMG_8111.jpeg',
+            'IMG_9064.jpeg',
+            'IMG_9119.jpeg',
+            // october
+            'IMG_4422.jpeg',
+            'IMG_9628.jpeg',
+            'IMG_9815.jpeg',
+            'IMG_9907.jpeg',
+            'IMG_9965.jpeg',
+            // november
+            'IMG_0455.jpeg',
+            'IMG_0548.jpeg',
+            'IMG_9950.jpeg',
+            // december
+            'IMG_0824.jpeg',
+            'IMG_0852.jpeg',
+            'IMG_0921.jpeg',
+            'IMG_0972.jpeg',
+            'IMG_4667.jpeg',
+            'IMG_4682.jpeg',
+            'IMG_6706.jpeg',
+            'IMG_6710.jpeg',
+            'IMG_6852.jpeg',
+            'IMG_7158.jpeg',
+            'IMG_1058.jpeg'
+        ];
+
+        let currentIndex = 0;
+        const galleryImage = document.getElementById('galleryImage');
+        const currentPhoto = document.getElementById('currentPhoto');
+        const totalPhotos = document.getElementById('totalPhotos');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        totalPhotos.textContent = images.length;
+
+        function updateGallery() {
+            galleryImage.src = images[currentIndex];
+            currentPhoto.textContent = currentIndex + 1;
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === images.length - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateGallery();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < images.length - 1) {
+                currentIndex++;
+                updateGallery();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                prevBtn.click();
+            } else if (e.key === 'ArrowRight') {
+                nextBtn.click();
+            }
+        });
+
+        updateGallery();
+    </script>
+</body>
+</html>
